@@ -221,9 +221,9 @@ function render(t){
  const hh=out(sg(.815,.875));put(head,0,(1-hh)*40,1,0,hh);
  const bh=out(sg(.895,.95));row3.style.opacity=bh;row3.style.transform=`translateY(${(1-bh)*24}px)`;row3.style.visibility=bh<.01?'hidden':'visible';
  /* [šířka/H, x, spodní hrana y] */
- const D=mob?[[.14,-.33,.485],[.125,-.07,.485],[.07,.16,.485],[.072,.35,.485]]:[[.23,-.38,.74],[.2,-.27,.8],[.125,.285,.74],[.133,.395,.74]];
+ const D=mob?[[.27,-.37,.46],[.27,-.16,.46],[.14,.07,.46],[.27,.33,.46]]:[[.5,-.38,.74],[.5,-.27,.74],[.26,.285,.74],[.5,.395,.74]];
  const sp=mob?1:Math.min(1,W/H/1.5);
- prods.forEach((e,i)=>{const im=e.firstElementChild,w=D[i][0]*H*sp,h=w*im.height/im.width||w*im.getAttribute('height')/im.getAttribute('width'),q=back(sg(.815+i*.018,.9+i*.018)),hh=w*im.getAttribute('height')/im.getAttribute('width');e.style.width=w+'px';
+ prods.forEach((e,i)=>{const im=e.firstElementChild,hgt=D[i][0]*H*sp,ar=im.getAttribute('width')/im.getAttribute('height'),w=hgt*ar,q=back(sg(.815+i*.018,.9+i*.018)),hh=hgt;e.style.width=w+'px';
   put(e,W/2+D[i][1]*W*mix(.45,1,q)-w/2,D[i][2]*H-hh+(1-q)*H*.3,mix(.6,1,q),(1-q)*(i<2?-14:14),sg(.815+i*.018,.845+i*.018));e.style.zIndex=1});
  s3.classList.toggle('off',P<.55);
 }
